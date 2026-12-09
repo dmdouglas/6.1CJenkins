@@ -4,7 +4,7 @@ jobs:
   jenkins-static-image-pipeline:
     runs-on: ubuntu-latest
     steps:
-     - uses: actions/checkout
+     - uses: actions/checkout@v7
      - uses: jenkinsci/jfr-container-action@master
        with:
          command: run
