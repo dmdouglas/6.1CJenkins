@@ -1,41 +1,57 @@
 pipeline {
     agent any
+    tools {
+        jdk 'jdk25'
+    }
     environment {
-        DIRECTORY_PATH = "${env.WORKSPACE}"
-        TESTING_ENVIRONMENT = "${env.NODE_NAME}"
-        PRODUCTION_ENVIRONMENT = 'David'
     }
     stages {
         stage('Build') {
             steps {
-                echo "Build the source code"
-                echo ""
+                echo "Compiling and building the code"
+                echo "Example tool: PyBuilder for Python"
+                echo "https://pybuilder.io/"
             }
         }
-        stage('Test') {
+        stage('Unit and Integration Tests') {
             steps {
-                echo 'Unit Tests'
-                echo 'Integration Tests'
+                echo "Perform unit tests to test individual software features"
+                echo "Perform integration tests to test how different software components work together"
+                echo "Example tool: Jest for JavaScript"
+                echo "https://jestjs.io/"
             }
         }
-        stage('Code Quality Check') {
+        stage('Code Analysis') {
             steps {
-                echo 'Check the quality of the code'
+                echo "Check the code for best practice"
+                echo "Example tool: webhint for JavaScript"
+                echo "https://webhint.io/"
             }
         }
-        stage('Deploy') {
+        stage('Security Scan') {
             steps {
-                echo "Deploy the application to ${TESTING_ENVIRONMENT}"
+                echo "Check the code for known security vulnerabilities"
+                echo "Example tool: Trivy for various languages (including Ruby, Python, Java, and C/C++"
             }
         }
-        stage('Approval') {
+        stage('Deploy to Staging') {
             steps {
-                sleep 10
+                echo "Deploy the software to a staging environment server for final tests"
+                echo "Example: Amazon EC2 (Elastic Compute Cloud) servers"
+                echo "https://docs.aws.amazon.com/ec2/"
+            }
+        }
+        stage('Integration Tests on Staging') {
+            steps {
+                echo "Perform integration tests in the staging environment to ensure that"
+                echo "the software performs as expected in a production-like enviornment"
             }
         }
         stage('Deploy to Production') {
             steps {
-                echo "Deploying to ${PRODUCTION_ENVIRONMENT}"
+                echo "Deploy to a production server so that the software is available for use"
+                echo "Example: Amazon EC2 (Elastic Compute Cloud) servers"
+                echo "https://docs.aws.amazon.com/ec2/"
             }
         }
     }

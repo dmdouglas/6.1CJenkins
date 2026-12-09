@@ -1,0 +1,10 @@
+tool:
+  jdk:
+    installations:
+      - name: jdk25
+        home: "~/jdk25"
+        properties:
+          - installSource:
+              installers:
+                - adoptOpenJdkInstaller:
+                    id: "jdk-25.0.4.1+1"
