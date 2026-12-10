@@ -1,10 +1,5 @@
 pipeline {
     agent any
-    tools {
-        jdk 'jdk25'
-    }
-    environment {
-    }
     stages {
         stage('Build') {
             steps {
